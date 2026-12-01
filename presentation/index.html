@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARTR — Interactive Trade Experience</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" id="btnHome" type="button" aria-label="Restart BARTR guided trade">
+        <span class="brand-word">bartr.</span>
+        <span class="brand-mark">⇄</span>
+      </button>
+      <div class="topbar-right">
+        <div class="step-dots" id="stepDots" aria-label="Trade journey steps"></div>
+        <button class="chrome-btn" id="btnMotion" type="button" aria-pressed="false">Reduce Motion</button>
+      </div>
+    </div>
+    <div class="progress-rail" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage" tabindex="-1">
+    <!-- SCENE 1: OPENING -->
+    <section class="scene active" data-scene="1" data-label="Opening">
+      <div class="grid-asymmetric">
+        <div class="reveal-1">
+          <div class="kicker">BARTR Guided Product Experience</div>
+          <h1 class="headline">Something you own.<br/>Something you want.</h1>
+          <p class="subline">
+            Turn an older phone sitting in your drawer into the home speaker system you actually want—directly with another person.
+          </p>
+          <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px;">
+            <button class="btn-trade" id="btnStartTrade" type="button" style="font-size:15px;padding:15px 30px;">Start your trade →</button>
+          </div>
+          <div class="mono" style="font-size:11px;color:var(--stone);">
+            Local simulated demo · Fictional listings · Use ← / → keys or bottom controls
+          </div>
+        </div>
+
+        <div class="opening-duet reveal-2" aria-label="Exchange preview: Pixel 6a for Sony 5.1 Home Theatre">
+          <div class="duet-pane have">
+            <div class="mono" style="font-size:10.5px;color:var(--green-deep);font-weight:700;margin-bottom:8px;">SOMETHING YOU OWN</div>
+            <div data-art="pixel6a" data-view="front" data-bg="#E4EFE9" style="height:210px;margin-bottom:10px;"></div>
+            <div class="display" style="font-size:21px;font-weight:700;">Pixel 6a · 128GB</div>
+            <div style="font-size:13px;color:var(--stone);">Good condition · Sitting unused</div>
+          </div>
+          <div class="duet-bridge">
+            <div class="bridge-badge">⇄</div>
+            <div class="mono" style="font-size:10px;color:var(--stone);text-align:center;">DIRECT<br/>BARTER</div>
+          </div>
+          <div class="duet-pane want">
+            <div class="mono" style="font-size:10.5px;color:var(--purple-deep);font-weight:700;margin-bottom:8px;">SOMETHING YOU WANT</div>
+            <div data-art="sony51" data-bg="#EFEAF7" style="height:210px;margin-bottom:10px;"></div>
+            <div class="display" style="font-size:21px;font-weight:700;">Sony 5.1 Home Theatre</div>
+            <div style="font-size:13px;color:var(--stone);">Offered nearby · Good condition</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: YOUR ITEM -->
+    <section class="scene" data-scene="2" data-label="Your item">
+      <div class="kicker reveal-1">Step 01 · List What You Own</div>
+      <h2 class="headline reveal-1">Describe your Pixel 6a to see an approximate SP guide.</h2>
+      <p class="subline reveal-1">Answer the three quick condition questions below. SP is a comparison reference—not cash or a guaranteed resale price.</p>
+
+      <div class="grid-asymmetric reveal-2">
+        <div>
+          <div id="pixelMainArt" data-art="pixel6a" data-view="front" style="height:295px;background:var(--paper-tint);border:1.5px solid var(--ink);margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;" id="photoThumbs">
+            <button class="choice-btn selected" data-photo="front" type="button">Sample Photo 1 · Front</button>
+            <button class="choice-btn" data-photo="back" type="button">Sample Photo 2 · Camera Bar</button>
+            <button class="choice-btn" data-photo="battery" type="button">Sample Photo 3 · Battery</button>
+          </div>
+        </div>
+
+        <div class="block-white">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+            <div class="display" style="font-size:24px;font-weight:700;">Pixel 6a · 128GB</div>
+            <span class="mono" style="font-size:11px;color:var(--stone);">Good condition · Sample</span>
+          </div>
+
+          <div style="display:grid;gap:14px;margin-bottom:18px;">
+            <div>
+              <div class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;margin-bottom:6px;">1. SCREEN CONDITION</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" data-q="screen">
+                <button class="choice-btn" data-val="Clean, light micro-wear" type="button">Clean, light micro-wear</button>
+                <button class="choice-btn" data-val="Visible scratch" type="button">Visible scratch</button>
+              </div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;margin-bottom:6px;">2. BATTERY HEALTH</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" data-q="battery">
+                <button class="choice-btn" data-val="Holds a full day (89%)" type="button">Holds a full day (89%)</button>
+                <button class="choice-btn" data-val="Needs midday charge" type="button">Needs midday charge</button>
+              </div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;margin-bottom:6px;">3. FUNCTIONALITY</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;" data-q="func">
+                <button class="choice-btn" data-val="Camera, speakers &amp; USB-C work" type="button">All features work</button>
+                <button class="choice-btn" data-val="Minor button wear" type="button">Minor button wear</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="spRevealBox" style="border-top:1.5px solid var(--ink);padding-top:14px;">
+            <div class="mono" style="font-size:12px;color:var(--stone);" id="spPromptText">Answer all 3 condition questions to reveal your approximate SP guide.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: DISCOVER -->
+    <section class="scene" data-scene="3" data-label="Discover">
+      <div class="kicker discover reveal-1">Step 02 · Discover Nearby Listings</div>
+      <h2 class="headline reveal-1">Find something you genuinely want.</h2>
+      <p class="subline reveal-1">Explore fictional local listings. Select the <strong>Sony 5.1 Home Theatre</strong> to inspect its condition, owner profile, and what they want in return.</p>
+
+      <div class="market-shell reveal-2">
+        <div class="market-feed" id="marketFeed" role="listbox" aria-label="Sample marketplace listings"></div>
+        <div class="market-detail" id="marketDetail"></div>
+      </div>
+    </section>
+
+    <!-- SCENE 4: THE SP DIFFERENCE -->
+    <section class="scene" data-scene="4" data-label="The SP difference">
+      <div class="kicker discover reveal-1">Step 03 · Compare Without Constraints</div>
+      <h2 class="headline reveal-1">SP is a guide. The trade is yours to decide.</h2>
+      <p class="subline reveal-1">Your Pixel 6a and Rohan’s Sony 5.1 Home Theatre are 600 SP apart. You never have to add money or match SP numbers to propose a trade.</p>
+
+      <div class="grid-equal reveal-2" style="margin-bottom:20px;">
+        <div class="block-white" style="border-color:var(--green-deep);">
+          <div class="mono" style="font-size:10.5px;color:var(--green-deep);font-weight:700;margin-bottom:8px;">YOUR ITEM</div>
+          <div data-art="pixel6a" data-view="front" data-bg="#E4EFE9" style="height:175px;margin-bottom:12px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="display" style="font-size:22px;font-weight:700;">Pixel 6a (128GB)</div>
+            <span class="sp-guide" id="spDiffYours">5,200 SP · Approx. guide</span>
+          </div>
+        </div>
+
+        <div class="block-white" style="border-color:var(--purple-deep);">
+          <div class="mono" style="font-size:10.5px;color:var(--purple-deep);font-weight:700;margin-bottom:8px;">WHAT YOU WANT</div>
+          <div data-art="sony51" data-bg="#EFEAF7" style="height:175px;margin-bottom:12px;"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <div class="display" style="font-size:22px;font-weight:700;">Sony 5.1 Home Theatre</div>
+            <span class="sp-guide purple">5,800 SP · Approx. guide</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="block-rule reveal-3" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <div>
+          <div class="mono" style="font-size:12px;font-weight:700;color:var(--purple-deep);" id="spDiffSummary">600 SP DIFFERENCE (5,200 SP vs. 5,800 SP)</div>
+          <div style="font-size:14px;color:var(--stone);">No cash top-up required. If Rohan wants a Pixel 6a and you want the speaker, it can still be a great swap.</div>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn-ghost" id="btnDiffBack" type="button">← Go back</button>
+          <button class="btn-discover" id="btnOfferAnyway" type="button">Offer my phone anyway →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 5: MAKE THE OFFER -->
+    <section class="scene" data-scene="5" data-label="Make the offer">
+      <div class="kicker discover reveal-1">Step 04 · Propose the Swap</div>
+      <h2 class="headline reveal-1">Send your offer directly to Rohan.</h2>
+      <p class="subline reveal-1">Your Pixel 6a moves into the offer lane. Send the note below to see how Rohan responds to the uneven-SP swap.</p>
+
+      <div class="offer-lane reveal-2" id="offerLane" style="margin-bottom:18px;">
+        <div class="offer-item-box yours" style="background:var(--green-tint);">
+          <div class="mono" style="font-size:10px;color:var(--green-deep);font-weight:700;margin-bottom:8px;">MOVING INTO YOUR OFFER</div>
+          <div data-art="pixel6a" data-view="front" data-bg="#E4EFE9" style="height:145px;margin-bottom:8px;"></div>
+          <div class="display" style="font-size:20px;font-weight:700;">Pixel 6a · 128GB</div>
+          <div class="mono" style="font-size:11.5px;color:var(--green-deep);" id="offerYourSP">5,200 SP · Approx. guide</div>
+        </div>
+
+        <div class="offer-pipe">
+          <div class="offer-packet" id="offerPacket">→</div>
+          <div class="mono" style="font-size:10px;color:var(--purple-deep);margin-top:8px;text-align:center;" id="offerPipeLabel">READY TO<br/>SEND</div>
+        </div>
+
+        <div class="offer-item-box" style="background:var(--purple-tint);">
+          <div class="mono" style="font-size:10px;color:var(--purple-deep);font-weight:700;margin-bottom:8px;">DESIRED ITEM</div>
+          <div data-art="sony51" data-bg="#EFEAF7" style="height:145px;margin-bottom:8px;"></div>
+          <div class="display" style="font-size:20px;font-weight:700;">Sony 5.1 Home Theatre</div>
+          <div class="mono" style="font-size:11.5px;color:var(--purple-deep);">5,800 SP · Rohan S. (PS 96%)</div>
+        </div>
+      </div>
+
+      <div class="grid-equal reveal-3">
+        <div class="block-white">
+          <div class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;margin-bottom:6px;">MESSAGE TO ROHAN</div>
+          <div style="font-size:16px;font-style:italic;margin-bottom:14px;" class="display">
+            “Would you trade your speaker system for my Pixel 6a?”
+          </div>
+          <button class="btn-trade" id="btnSendOffer" type="button">Send offer to Rohan →</button>
+        </div>
+
+        <div class="block-purple" id="offerReplyPanel">
+          <div class="mono" style="font-size:10.5px;color:var(--purple-soft);font-weight:700;margin-bottom:8px;">ROHAN'S RESPONSE (SIMULATED)</div>
+          <p style="font-size:15px;color:#EFEAF7;">Send your offer on the left to see if Rohan accepts your Pixel 6a despite the 600 SP difference.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 6: AGREE ON THE HANDOFF -->
+    <section class="scene" data-scene="6" data-label="Agree on handoff">
+      <div class="kicker reveal-1">Step 05 · Plan Direct Handoff</div>
+      <h2 class="headline reveal-1">Agree on a public meetup—on your own terms.</h2>
+      <p class="subline reveal-1">BARTR helps both people plan and record the handoff; users arrange a direct meetup themselves without sharing home addresses or live GPS.</p>
+
+      <div class="grid-equal reveal-2">
+        <div class="block-white">
+          <div class="mono" style="font-size:10.5px;color:var(--green-deep);font-weight:700;margin-bottom:12px;">MATCHED PAIR &amp; MEETUP OPTIONS</div>
+          <div style="padding:10px 12px;background:var(--paper);border:1px solid var(--rule);margin-bottom:14px;font-size:13.5px;">
+            <strong>Your Pixel 6a</strong> (5,200 SP ref.) ⇄ <strong>Rohan's Sony 5.1</strong> (5,800 SP ref.)
+          </div>
+
+          <div style="display:grid;gap:12px;margin-bottom:16px;">
+            <div>
+              <label class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;display:block;margin-bottom:4px;" for="handoffDate">DATE</label>
+              <select class="field-select" id="handoffDate">
+                <option>Saturday, Dec 6</option>
+                <option>Sunday, Dec 7</option>
+                <option>Wednesday, Dec 10</option>
+              </select>
+            </div>
+            <div>
+              <label class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;display:block;margin-bottom:4px;" for="handoffTime">TIME</label>
+              <select class="field-select" id="handoffTime">
+                <option>2:00 PM (Daytime)</option>
+                <option>11:00 AM (Morning)</option>
+                <option>5:00 PM (Late Afternoon)</option>
+              </select>
+            </div>
+            <div>
+              <label class="mono" style="font-size:10.5px;color:var(--stone);font-weight:700;display:block;margin-bottom:4px;" for="handoffPlace">GENERAL PUBLIC MEETING PLACE</label>
+              <select class="field-select" id="handoffPlace">
+                <option>Indiranagar Metro — North Entrance Plaza</option>
+                <option>Third Wave Coffee, 12th Main (Public Cafe)</option>
+                <option>Central Library Steps (Public Area)</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn-trade" id="btnConfirmHandoff" type="button" style="width:100%;">Confirm handoff plan ✓</button>
+        </div>
+
+        <div class="block-green" id="handoffConfirmBox" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="mono" style="font-size:10.5px;color:var(--green-bright);font-weight:700;margin-bottom:10px;">AGREEMENT STATUS</div>
+            <div class="display" style="font-size:26px;font-weight:700;margin-bottom:10px;" id="handoffSummaryTitle">Select &amp; confirm your meetup plan</div>
+            <p style="font-size:14px;color:#E4EFE9;margin-bottom:16px;" id="handoffSummaryBody">
+              Pick a date, time, and public meeting area. No home address or precise live location is ever requested or displayed.
+            </p>
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.22);padding-top:12px;font-size:12.5px;color:#D4E7DC;" id="handoffNextAction">
+            Waiting for confirmation…
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 7: COMPLETE THE TRADE -->
+    <section class="scene" data-scene="7" data-label="Complete trade">
+      <div class="kicker reveal-1">Step 06 · Exchange Complete</div>
+      <h2 class="headline reveal-1">Your phone and speaker just changed hands.</h2>
+      <p class="subline reveal-1">You traded what sat idle for something you actually wanted—and Rohan got the phone he needed.</p>
+
+      <div class="exchange-arena reveal-2" id="exchangeArena">
+        <div class="arena-side left">
+          <div class="mono" style="font-size:10.5px;color:var(--green-deep);font-weight:700;margin-bottom:6px;" id="leftOwnerLabel">YOU STARTED WITH</div>
+          <div data-art="pixel6a" data-view="front" data-bg="#E4EFE9" style="height:145px;margin-bottom:8px;"></div>
+          <div class="display" style="font-size:20px;font-weight:700;">Pixel 6a · 128GB</div>
+        </div>
+        <div class="arena-center">
+          <div class="bridge-badge" style="background:var(--green-bright);color:var(--green-deep);">⇄</div>
+          <div class="mono" style="font-size:10.5px;text-align:center;" id="arenaStatusLabel">EXCHANGE<br/>COMPLETE ✓</div>
+        </div>
+        <div class="arena-side right">
+          <div class="mono" style="font-size:10.5px;color:var(--purple-deep);font-weight:700;margin-bottom:6px;" id="rightOwnerLabel">ROHAN STARTED WITH</div>
+          <div data-art="sony51" data-bg="#EFEAF7" style="height:145px;margin-bottom:8px;"></div>
+          <div class="display" style="font-size:20px;font-weight:700;">Sony 5.1 Home Theatre</div>
+        </div>
+      </div>
+
+      <div class="keepsake reveal-3" aria-label="Trade completion keepsake">
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--stone);font-weight:700;">WHAT YOU TRADED</div>
+          <div class="display" style="font-size:18px;font-weight:700;">Pixel 6a · 128GB</div>
+          <div class="mono" style="font-size:11px;color:var(--green-deep);">5,200 SP reference</div>
+        </div>
+        <div>
+          <div class="mono" style="font-size:10px;color:var(--stone);font-weight:700;">WHAT YOU RECEIVED</div>
+          <div class="display" style="font-size:18px;font-weight:700;">Sony 5.1 Home Theatre</div>
+          <div class="mono" style="font-size:11px;color:var(--purple-deep);">5,800 SP reference</div>
+        </div>
+        <div style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <div class="mono" style="font-size:10px;color:var(--green-deep);font-weight:700;">MEETUP MARKED COMPLETE ✓</div>
+            <div style="font-size:12px;color:var(--stone);margin-top:3px;">Confirmation records the meetup; participants inspect items directly.</div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn-ghost" id="btnReplayAnim" type="button" style="padding:8px 14px;font-size:12.5px;">Replay trade animation ↺</button>
+            <button class="btn-trade" id="btnToRecap" type="button" style="padding:8px 16px;font-size:12.5px;">Continue →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 8: HOW BARTR WORKS -->
+    <section class="scene" data-scene="8" data-label="How BARTR works">
+      <div class="kicker reveal-1">How BARTR Works · Summary</div>
+      <h2 class="headline reveal-1">Five direct steps—and two distinct signals.</h2>
+      <p class="subline reveal-1">BARTR connects peers directly without buying or reselling items, keeping item valuation (SP) strictly separate from trader reliability (PS).</p>
+
+      <div class="recap-5 reveal-2">
+        <div class="recap-step"><div class="mono" style="font-size:11px;color:var(--green-deep);font-weight:700;">01 · LIST</div><div style="font-size:13px;color:var(--stone);margin-top:4px;">Describe your item &amp; get an approximate SP guide.</div></div>
+        <div class="recap-step"><div class="mono" style="font-size:11px;color:var(--purple-deep);font-weight:700;">02 · DISCOVER</div><div style="font-size:13px;color:var(--stone);margin-top:4px;">Browse what nearby owners have and want.</div></div>
+        <div class="recap-step"><div class="mono" style="font-size:11px;color:var(--purple-deep);font-weight:700;">03 · OFFER</div><div style="font-size:13px;color:var(--stone);margin-top:4px;">Propose a swap—even when SP values differ.</div></div>
+        <div class="recap-step"><div class="mono" style="font-size:11px;color:var(--green-deep);font-weight:700;">04 · AGREE</div><div style="font-size:13px;color:var(--stone);margin-top:4px;">Confirm terms &amp; pick a public meetup plan.</div></div>
+        <div class="recap-step"><div class="mono" style="font-size:11px;color:var(--green-deep);font-weight:700;">05 · EXCHANGE</div><div style="font-size:13px;color:var(--stone);margin-top:4px;">Inspect together, swap directly &amp; confirm.</div></div>
+      </div>
+
+      <div class="grid-equal reveal-3">
+        <div class="block-white" style="border-color:var(--green-deep);">
+          <div class="mono" style="font-size:11px;color:var(--green-deep);font-weight:700;margin-bottom:8px;">SP — SELLING POINTS</div>
+          <div class="display" style="font-size:24px;font-weight:700;margin-bottom:8px;">Approximate value indicator</div>
+          <p style="font-size:14px;color:var(--stone);">
+            Helps compare items across categories. SP is never money, never a wallet balance, and never a rule requiring equal-value trades.
+          </p>
+        </div>
+
+        <div class="block-white" style="border-color:var(--purple-deep);">
+          <div class="mono" style="font-size:11px;color:var(--purple-deep);font-weight:700;margin-bottom:8px;">PS — PARTY SCORE</div>
+          <div class="display" style="font-size:24px;font-weight:700;margin-bottom:8px;">Separate reliability signal</div>
+          <p style="font-size:14px;color:var(--stone);">
+            Reflects trader reliability, never item value. It does not guarantee honesty or item quality, and fair rules require evidence, response, appeal, and recovery.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 9: FUTURE HANDOFF SUPPORT & FEEDBACK -->
+    <section class="scene" data-scene="9" data-label="Future &amp; feedback">
+      <div class="kicker discover reveal-1">Future Concepts &amp; Candid Feedback</div>
+      <h2 class="headline reveal-1">What could come next—and what do you think?</h2>
+      <p class="subline reveal-1">Share honest reactions below. Notes stay strictly on this device and are never submitted anywhere.</p>
+
+      <div class="block-white reveal-2" style="border-style:dashed;border-color:var(--purple-deep);margin-bottom:22px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
+          <span class="future-tag">Future Concept · Not Available Today</span>
+          <span class="mono" style="font-size:11px;color:var(--stone);">BARTR-ASSISTED INSPECTION, PICKUP &amp; DELIVERY</span>
+        </div>
+        <p style="font-size:14.5px;color:var(--ink);">
+          Optional BARTR-assisted inspection, pickup, and delivery are future possibilities for busy or bulky trades, and would require clear rules for condition, custody, returns, cost, and disputes before launch.
+        </p>
+      </div>
+
+      <div class="block-white reveal-3">
+        <div class="mono" style="font-size:11px;color:var(--green-deep);font-weight:700;margin-bottom:14px;">THREE QUESTIONS FOR DISCUSSION (LOCAL ONLY — NOT SUBMITTED)</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;" class="fb-grid">
+          <div>
+            <label class="mono" style="font-size:10.5px;font-weight:700;display:block;margin-bottom:6px;" for="q1">1. WHAT PART FELT UNCLEAR?</label>
+            <textarea class="field-textarea" id="q1" placeholder="SP, PS, offer step, or handoff..."></textarea>
+          </div>
+          <div>
+            <label class="mono" style="font-size:10.5px;font-weight:700;display:block;margin-bottom:6px;" for="q2">2. WOULD YOU TRY A TRADE LIKE THIS? WHY OR WHY NOT?</label>
+            <textarea class="field-textarea" id="q2" placeholder="What sounds appealing or annoying?"></textarea>
+          </div>
+          <div>
+            <label class="mono" style="font-size:10.5px;font-weight:700;display:block;margin-bottom:6px;" for="q3">3. WHAT WOULD MAKE YOU TRUST THE EXCHANGE?</label>
+            <textarea class="field-textarea" id="q3" placeholder="Verification, public meetups, condition checks..."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+          <span class="mono" style="font-size:11px;color:var(--stone);">No data leaves this browser tab.</span>
+          <button class="btn-trade" id="btnReplayJourney" type="button">Replay journey from start ↺</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottombar" aria-label="Experience navigation">
+    <div class="bottombar-inner">
+      <button class="btn-ghost" id="btnPrev" type="button">← Back</button>
+      <div class="mono" style="font-size:12px;" id="bottomStatus">Scene 1 of 9 · Opening</div>
+      <button class="btn-trade" id="btnNext" type="button">Start your trade →</button>
+    </div>
+  </nav>
+
+  <script src="./art.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
